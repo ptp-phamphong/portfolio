@@ -19,7 +19,7 @@ export const SITE = {
       icon: "mdi:linkedin",
     },
     github: {
-      handle: "phong-pham-thanh",
+      handle: "ptp-phamphong",
       url: "https://github.com/ptp-phamphong",
       icon: "mdi:github",
     },
@@ -46,7 +46,6 @@ export const SITE = {
   projects: [
     {
       key: "lifehub",
-      icon: "lucide:layout-dashboard",
       image: {
         light: "/projects/lifehub-light.png",
         dark: "/projects/lifehub-dark.png",
@@ -67,7 +66,6 @@ export const SITE = {
     },
     {
       key: "portfolio",
-      icon: "lucide:globe",
       image: {
         light: "/projects/portfolio-light.jpg",
         dark: "/projects/portfolio-dark.jpg",
