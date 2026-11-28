@@ -2,12 +2,19 @@
 
 import { Button } from "@heroui/react";
 import { Icon } from "@iconify/react";
-import { useTheme } from "@heroui/use-theme";
+import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 
+/**
+ * Must use next-themes, the same store as <Providers>. The old
+ * @heroui/use-theme hook kept its own copy (localStorage "heroui-theme"), so
+ * next-themes re-applied its default on every remount (locale switch, some
+ * navigations) and the page snapped back to dark.
+ * resolvedTheme is "light"/"dark" even while the stored choice is "system".
+ */
 export const ThemeSwitcher = () => {
-  const { theme, setTheme } = useTheme();
-  const isDark = theme === "dark";
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   return (
     <motion.div

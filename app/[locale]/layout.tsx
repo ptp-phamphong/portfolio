@@ -112,7 +112,15 @@ export default async function RootLayout({
           mono.variable,
         )}
       >
-        <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
+        {/* Default follows the visitor's OS setting; the navbar toggle stores an
+            explicit light/dark choice that then wins. */}
+        <Providers
+          themeProps={{
+            attribute: "class",
+            defaultTheme: "system",
+            enableSystem: true,
+          }}
+        >
           <I18nProvider dict={dict} locale={locale}>
             {content}
           </I18nProvider>
