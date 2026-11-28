@@ -5,21 +5,17 @@ Mỗi giao diện cũ được giữ lại bằng một **tag**. Tag là một c
 | Tag | Commit | Nội dung |
 |---|---|---|
 | `design-v1` | `9ed9283` | Giao diện trước đợt v2 (11/2026): nền hố đen, chữ gradient, tiêu đề tự đổi chữ |
-
-Khi chốt xong bản v2, thêm một trong hai dòng:
-
-- `design-v2`: nếu lấy bản mới. Gắn vào commit merge trên `main`.
-- `design-v2-draft`: nếu giữ bản cũ. Gắn vào commit cuối của nhánh `portfolio-v2`.
+| `design-v2` | `6ddb8d2` | Giao diện v2, chạy trên `ptp-phamphong.com` từ 28/11/2026 (commit merge `portfolio-v2` vào `main`) |
 
 Các lệnh dưới đây chạy trong thư mục `portfolio/`. Lệnh `.\deploy.ps1` chạy ở thư mục cha (`D:\Rasberry_PI`).
 
-## Đợt v2 đang làm (11/2026)
+## Đợt v2 (11/2026): đã xong
 
-- Bản mới nằm trên nhánh `portfolio-v2`. Nó được đưa lên `portfolio-v2.ptp-phamphong.com` để mọi người xem thử.
-- Bản cũ vẫn ở `main` và `ptp-phamphong.com`.
-- Các bước chốt "giữ cũ" hay "lấy mới" nằm ở repo `pi-infra`: `document/portfolio-v2-giu-cu-hay-lay-moi.md`.
+- Đã chốt lấy bản mới. Nhánh `portfolio-v2` đã được gộp vào `main` và deploy lên `ptp-phamphong.com`.
+- Trang xem thử `portfolio-v2.ptp-phamphong.com` đã được gỡ. Địa chỉ đó giờ hiện trang chính.
+- Chi tiết nằm ở repo `pi-infra`: `document/portfolio-v2-giu-cu-hay-lay-moi.md`.
 
-Nhánh tên `portfolio-v2`, không đặt là `design-v2`. Lý do: `design-v2` dành cho tag. Nếu nhánh và tag trùng tên, git không biết `design-v2` là cái nào.
+Nhánh đặt tên `portfolio-v2`, không đặt `design-v2`. Lý do: `design-v2` đã dùng cho tag. Nếu nhánh và tag trùng tên, git không biết `design-v2` là cái nào.
 
 ## 1. Lưu giao diện hiện tại trước khi đổi lớn
 
@@ -76,8 +72,6 @@ git stash pop                 # nếu đã stash ở trên
 ```
 
 Cách này chỉ là **tạm thời**. Lần deploy sau từ `main` sẽ đè lại giao diện mới. Muốn quay về lâu dài thì dùng mục 5.
-
-Khi trang `portfolio-v2.ptp-phamphong.com` còn tồn tại, có thể đưa bản cũ lên đó thay vì trang chính: thay `.\deploy.ps1 portfolio` bằng `.\deploy.ps1 portfolio-v2`. Trang chính không bị đụng tới.
 
 ## 5. Quay hẳn về giao diện cũ trên `main`
 
